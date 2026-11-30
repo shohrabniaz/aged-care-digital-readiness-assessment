@@ -1,0 +1,31 @@
+# SAMPLE / SYNTHETIC DATA - NOT REAL ORGANISATION RESULTS.
+#
+# This file is a clearly-labelled synthetic example used for demos and tests.
+# It represents a fictional small community-care provider ("Sunrise Community
+# Care", not a real organisation) part way through improving its digital
+# readiness. Do not present any figures derived from this file as real-world
+# evidence or benchmark results.
+organisation: "Sunrise Community Care (synthetic example)"
+assessor: "Sample data - not a real assessment"
+notes: "Illustrative responses for demonstration and testing only."
+responses:
+  SYS01: 2
+  SYS02: 1
+  SYS03: 3
+  SYS04: 2
+  PRV01: 3
+  PRV02: 2
+  PRV03: 0
+  PRV04: 1
+  WRK01: 1
+  WRK02: 2
+  WRK03: 1
+  WRK04: 2
+  CYB01: 1
+  CYB02: 1
+  CYB03: 3
+  CYB04: 0
+  REP01: 2
+  REP02: 1
+  REP03: 1
+  REP04: 0

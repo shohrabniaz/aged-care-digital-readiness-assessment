@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  {% if result.meta.get('organisation') %}<p><strong>{{ result.meta['organisation'] }}</strong></p>{% endif %}
+  <div class="overall">{{ result.overall_percent }}%</div>
+  <p>Overall digital readiness &mdash; <strong>{{ result.overall_level_label }}</strong>
+     ({{ result.answered }} / {{ result.total }} questions answered)</p>
+</div>
+
+<div class="card">
+  <h2>Domain scores</h2>
+  {% for d in result.domain_scores %}
+  <div class="scorerow">
+    <div>
+      {{ d.name }}
+      {% if d.is_gap %}<span class="tag strategic">gap</span>{% endif %}
+      <div class="bar {% if d.is_gap %}gap{% endif %}"><span style="width: {{ d.percent }}%"></span></div>
+    </div>
+    <div style="text-align:right;font-weight:600;">{{ d.percent }}%</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Prioritised roadmap</h2>
+  {% set buckets = [('quick win', 'Quick wins', 'quick'), ('strategic', 'Strategic improvements', 'strategic'), ('maintenance', 'Maintain (already at target)', 'maintenance')] %}
+  {% for key, heading, cls in buckets %}
+    {% set items = result.roadmap | selectattr('priority', 'equalto', key) | list %}
+    {% if items %}
+    <h3>{{ heading }} <span class="tag {{ cls }}">{{ items|length }}</span></h3>
+    {% for it in items %}
+    <div class="roaditem">
+      <div><strong>{{ it.domain }}</strong> &mdash; {{ it.title }}</div>
+      <div class="roadmeta">
+        Current level {{ it.current_level }} &rarr; target {{ it.target_level }}
+        &middot; effort: {{ it.effort }} &middot; impact: {{ it.impact }}
+        {% if it.reference %} &middot; {{ it.reference }}{% endif %}
+      </div>
+      {% if it.recommendation %}<div>{{ it.recommendation }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+  {% endfor %}
+</div>
+
+<div class="card">
+  <a class="btn" href="/">Run another assessment</a>
+  <p class="disclaimer">{{ result.meta.get('disclaimer', 'Scores reflect self-reported maturity levels and are a starting point for planning, not a formal audit.') }}
+     Figures produced from sample or synthetic responses are illustrative only and must not be presented as real-world results.</p>
+</div>
+{% endblock %}

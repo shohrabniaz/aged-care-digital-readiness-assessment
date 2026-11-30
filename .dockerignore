@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+__pycache__/
+*.pyc
+output/
+tests/
+01_Design/
+02_Evaluation/
+evidence/
+Final_Submission/
+*.md
+.env
