@@ -9,4 +9,8 @@ _tmp/
 Speaker_Only/
 .sixth/
 .venv/
+venv/
 output/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
