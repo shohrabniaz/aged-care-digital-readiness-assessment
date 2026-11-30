@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="/assess">
+  <div class="card">
+    <p>{{ framework.description }}</p>
+    <p class="disclaimer">This is a self-assessment tool, not a formal audit or accreditation.
+      Answer each question with the maturity level that honestly reflects your service today.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <label class="field" for="organisation">Organisation name (optional)</label>
+    <input type="text" id="organisation" name="organisation" value="{{ organisation|default('') }}"
+           placeholder="e.g. Sunrise Community Care" />
+    <p class="disclaimer" style="border:none;margin:.75rem 0 0;padding:0;">
+      Maturity levels:
+      {% for lv in framework.maturity_scale %}<strong>{{ lv.level }}</strong> {{ lv.label }}{% if not loop.last %} &middot; {% endif %}{% endfor %}
+    </p>
+  </div>
+
+  {% for domain in framework.domains %}
+  <div class="card domain">
+    <h2>{{ domain.name }}</h2>
+    <p class="desc">{{ domain.description }}</p>
+    {% for q in domain.questions %}
+    <div class="question">
+      <div class="qtext">{{ q.text }}</div>
+      {% if q.reference %}<div class="ref">Reference: {{ q.reference }}</div>{% endif %}
+      <div class="levels">
+        {% for lv in framework.maturity_scale %}
+        <label>
+          <input type="radio" name="{{ q.id }}" value="{{ lv.level }}"
+            {% if submitted is defined and submitted.get(q.id)|string == lv.level|string %}checked
+            {% elif submitted is not defined and lv.level == framework.min_level %}checked{% endif %} />
+          {{ lv.level }} &middot; {{ lv.label }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  <button class="btn" type="submit">See results &amp; roadmap</button>
+</form>
+{% endblock %}
