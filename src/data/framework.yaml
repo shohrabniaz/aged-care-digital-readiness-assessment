@@ -1,0 +1,243 @@
+name: Aged Care Digital Readiness Assessment Framework
+version: "1.0"
+description: >-
+  A right-sized digital maturity assessment for smaller aged care and community
+  care providers. It evaluates digital systems, data handling and privacy, staff
+  workflows and capability, cyber security controls, and reporting and governance,
+  then produces a prioritised improvement roadmap. Questions are derived from
+  publicly available frameworks and are intended as a self-assessment starting
+  point, not a formal audit or accreditation.
+
+# Maturity is scored on an ordinal 0-4 scale. A response is the maturity level a
+# provider honestly selects for each question.
+maturity_scale:
+  - level: 0
+    label: Not started
+    description: No activity, process, or tooling in place.
+  - level: 1
+    label: Initial
+    description: Ad hoc and informal; depends on individuals rather than process.
+  - level: 2
+    label: Developing
+    description: Documented and partly adopted, but inconsistent across the service.
+  - level: 3
+    label: Managed
+    description: Consistently applied, owned, and reviewed on a schedule.
+  - level: 4
+    label: Optimised
+    description: Measured, continuously improved, and resilient to staff turnover.
+
+# A domain-level maturity below this level (as a percentage of the maximum) is
+# treated as a readiness gap worth putting on the roadmap.
+gap_threshold_percent: 60
+
+domains:
+  - id: systems
+    name: Digital Systems & Infrastructure
+    description: Core systems, cloud services, devices, and business continuity.
+    weight: 1.0
+    questions:
+      - id: SYS01
+        text: Are the core care and administration systems (care plans, rostering, finance) documented and supported rather than end-of-life or unknown?
+        weight: 1.0
+        effort: medium
+        impact: high
+        reference: ASD Essential Eight (patch applications / OS)
+        recommendation: >-
+          Build an inventory of core systems with vendor, version, and support
+          status, and plan replacement of any end-of-life software.
+      - id: SYS02
+        text: Are operating systems and applications kept up to date with security patches on a defined schedule?
+        weight: 1.0
+        effort: medium
+        impact: high
+        reference: ASD Essential Eight (patch applications / patch operating systems)
+        recommendation: >-
+          Enable automatic updates where safe and define a monthly patch window
+          with a named owner for devices and key applications.
+      - id: SYS03
+        text: Is there a hardware and software asset inventory that is kept reasonably current?
+        weight: 0.75
+        effort: low
+        impact: medium
+        reference: NIST CSF 2.0 (ID.AM)
+        recommendation: >-
+          Start a simple asset register (a spreadsheet is enough) covering
+          devices, who holds them, and the systems in use.
+      - id: SYS04
+        text: Are critical systems and shared files covered by tested, restorable backups kept separate from the live environment?
+        weight: 1.0
+        effort: medium
+        impact: high
+        reference: ASD Essential Eight (regular backups)
+        recommendation: >-
+          Configure daily backups of care records and finance data, keep one
+          copy offline or in a separate account, and test a restore each quarter.
+
+  - id: privacy
+    name: Data Handling & Privacy
+    description: Handling of personal and health information under Australian privacy obligations.
+    weight: 1.25
+    questions:
+      - id: PRV01
+        text: Is there a current privacy policy covering how client and staff personal information is collected, used, stored, and disclosed?
+        weight: 1.0
+        effort: low
+        impact: high
+        reference: Privacy Act 1988 (APP 1 - open and transparent management)
+        recommendation: >-
+          Publish a plain-language privacy policy and make it available to
+          clients, families, and staff.
+      - id: PRV02
+        text: Is access to client health and personal information restricted to staff who need it for their role?
+        weight: 1.0
+        effort: medium
+        impact: high
+        reference: Privacy Act 1988 (APP 11 - security of personal information)
+        recommendation: >-
+          Apply role-based access so care, finance, and admin staff only see the
+          records their role requires, and review access when roles change.
+      - id: PRV03
+        text: Do you have a data breach response plan aligned to the Notifiable Data Breaches scheme?
+        weight: 1.0
+        effort: low
+        impact: high
+        reference: Privacy Act 1988 (Notifiable Data Breaches scheme)
+        recommendation: >-
+          Document who to contact, how to contain a breach, and when the OAIC and
+          affected people must be notified, then rehearse it once.
+      - id: PRV04
+        text: Is personal and health information retained and destroyed according to a defined retention schedule?
+        weight: 0.75
+        effort: medium
+        impact: medium
+        reference: Privacy Act 1988 (APP 11.2); Aged Care records obligations
+        recommendation: >-
+          Define how long each record type is kept and securely dispose of
+          information once it is no longer required.
+
+  - id: workflows
+    name: Staff Workflows & Capability
+    description: Digital ways of working and the capability of staff to use them safely.
+    weight: 1.0
+    questions:
+      - id: WRK01
+        text: Are key care and administrative workflows (intake, care plan updates, incident reporting) delivered digitally rather than on paper?
+        weight: 1.0
+        effort: high
+        impact: medium
+        reference: Aged Care Quality Standards (Standard 8 - organisational governance)
+        recommendation: >-
+          Prioritise one high-volume paper workflow (for example incident
+          reporting) and move it to a digital form or module.
+      - id: WRK02
+        text: Do staff receive onboarding and refresher training on the digital systems they use?
+        weight: 0.75
+        effort: medium
+        impact: medium
+        reference: NIST CSF 2.0 (PR.AT - awareness and training)
+        recommendation: >-
+          Add short, role-specific system training to onboarding and schedule an
+          annual refresher.
+      - id: WRK03
+        text: Do staff complete regular security awareness training (phishing, passwords, safe handling of client data)?
+        weight: 1.0
+        effort: low
+        impact: high
+        reference: ACSC guidance; NIST CSF 2.0 (PR.AT)
+        recommendation: >-
+          Run brief security awareness training at least annually and after any
+          notable incident, using free ACSC resources.
+      - id: WRK04
+        text: Is there a clear, usable process for staff to report IT or security problems and get help?
+        weight: 0.75
+        effort: low
+        impact: medium
+        reference: NIST CSF 2.0 (RS.CO - response communications)
+        recommendation: >-
+          Publish a single way to report IT and security issues and make sure
+          staff know who responds and how quickly.
+
+  - id: cyber
+    name: Cyber Security Controls
+    description: Preventive and detective controls drawn from the ASD Essential Eight.
+    weight: 1.25
+    questions:
+      - id: CYB01
+        text: Is multi-factor authentication enabled for email, remote access, and administrative accounts?
+        weight: 1.0
+        effort: low
+        impact: high
+        reference: ASD Essential Eight (multi-factor authentication)
+        recommendation: >-
+          Turn on multi-factor authentication for all cloud and remote access,
+          starting with email and administrator accounts.
+      - id: CYB02
+        text: Are administrative privileges restricted, separated from day-to-day accounts, and reviewed periodically?
+        weight: 1.0
+        effort: medium
+        impact: high
+        reference: ASD Essential Eight (restrict administrative privileges)
+        recommendation: >-
+          Give administrators a separate admin account, remove standing admin
+          rights from normal accounts, and review who has them each quarter.
+      - id: CYB03
+        text: Is reputable, centrally managed anti-malware / endpoint protection deployed on devices?
+        weight: 0.75
+        effort: low
+        impact: medium
+        reference: ASD Essential Eight (application control); ACSC guidance
+        recommendation: >-
+          Ensure every device runs supported endpoint protection with central
+          visibility of its status.
+      - id: CYB04
+        text: Are office macros and untrusted applications restricted on staff devices?
+        weight: 0.5
+        effort: medium
+        impact: medium
+        reference: ASD Essential Eight (configure Microsoft Office macro settings / application control)
+        recommendation: >-
+          Block macros from the internet and restrict which applications can run,
+          using built-in platform controls.
+
+  - id: reporting
+    name: Reporting & Governance
+    description: Oversight, reporting, and continuous improvement of digital readiness.
+    weight: 1.0
+    questions:
+      - id: REP01
+        text: Is one person or role accountable for digital systems, privacy, and cyber security?
+        weight: 1.0
+        effort: low
+        impact: high
+        reference: Aged Care Quality Standards (Standard 8); NIST CSF 2.0 (GV - govern)
+        recommendation: >-
+          Assign clear accountability for digital readiness to a named role,
+          even if the work is outsourced to a managed service provider.
+      - id: REP02
+        text: Are digital, privacy, and security risks captured in a risk register that is reviewed by leadership?
+        weight: 1.0
+        effort: medium
+        impact: medium
+        reference: NIST CSF 2.0 (GV.RM - risk management strategy)
+        recommendation: >-
+          Keep a short risk register covering digital and privacy risks and
+          review it at leadership meetings on a set cadence.
+      - id: REP03
+        text: Does leadership receive regular reporting on digital readiness, incidents, and improvement progress?
+        weight: 0.75
+        effort: medium
+        impact: medium
+        reference: Aged Care Quality Standards (Standard 8 - organisational governance)
+        recommendation: >-
+          Produce a short quarterly readiness report so leadership can see
+          progress, incidents, and the next priorities.
+      - id: REP04
+        text: Is there a documented, costed improvement plan with owners and target dates?
+        weight: 0.75
+        effort: medium
+        impact: high
+        reference: NIST CSF 2.0 (ID.IM - improvement)
+        recommendation: >-
+          Turn assessment gaps into a costed plan with owners and dates, and
+          track it to completion.
